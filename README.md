@@ -57,7 +57,7 @@ To follow along with projects and simulations in this repository, install the fo
 
 - **PICSimLab Simulator:**  
   A simulator for PIC microcontrollers allowing you to test your projects virtually.  
-  [Download Link](https://picsimlab.com/)
+  [Download Link](https://github.com/lcgamboa/picsimlab)
 
 - **Optional: Arduino IDE (if using Arduino for practice):**  
   [Download Link](https://www.arduino.cc/en/software)
@@ -96,7 +96,7 @@ char command = 'A';       // Character type
 #### 2. Arrays
 An array is a collection of variables of the same data type, stored in contiguous memory locations.
 Hold multiple values of the same type — useful for buffers or data lists.
-arrays are uesd in data mapping, pwm and UART etc..
+Arrays are uesd in data mapping, pwm and UART etc…
 Instead of declaring five separate uint8_t variables for storing sensor values, we can use one array like:
 
 ```c
@@ -119,7 +119,7 @@ Conditional statements are used to make decisions based on certain conditions.
 If the condition is true, one task is performed; otherwise, another task is executed.
 
 **Example:**  
-If the LDR value is less than the threshold value, turn **ON** the LED; otherwise, turn **OFF** the LED.
+If the LDR value is less than the threshold value, turn **ON** the fan; otherwise, turn **OFF** the fan.
 
 ```c
 if (temperature > 30) {
@@ -137,8 +137,8 @@ When you need to perform a specific task multiple times, you can call the functi
 **Example:**
 If you want to rotate your motor multiple times in different direction you can use functions.
 ```c
-void turnOnLED() {
-    // Code to turn on LED
+void rotateMotor() {
+    // Code to rotate the motor
 }
 
 ```
@@ -157,14 +157,14 @@ These operators work directly on the binary representation of data, making them 
 
 Common bitwise operators in C:
 
-| Operator | Description                          | Example                |
-|----------|----------------------------------|------------------------|
-| `&`      | Bitwise AND                       | `result = a & b;`      |
-| `or symbol`   | Bitwise OR                        | `result = a or symbol b;`      |
-| `^`      | Bitwise XOR (exclusive OR)        | `result = a ^ b;`      |
-| `~`      | Bitwise NOT (one's complement)    | `result = ~a;`         |
-| `<<`     | Left shift (shifts bits left)     | `a << 2` shifts bits 2 positions left |
-| `>>`     | Right shift (shifts bits right)   | `a >> 3` shifts bits 3 positions right|
+| Operator | Description                     | Example                                |
+|----------|---------------------------------|----------------------------------------|
+| `&`      | Bitwise AND                     | `result = a & b;`                      |
+| `\| `    | Bitwise OR                        | `result = a \| b;`                     |
+| `^`      | Bitwise XOR (exclusive OR)      | `result = a ^ b;`                      |
+| `~`      | Bitwise NOT (one's complement)  | `result = ~a;`                         |
+| `<<`     | Left shift (shifts bits left)   | `a << 2` shifts bits 2 positions left  |
+| `>>`     | Right shift (shifts bits right) | `a >> 3` shifts bits 3 positions right |
 
 #### Practical Examples:
 
@@ -230,7 +230,7 @@ volatile uint8_t sensorFlag = 0;
 
 ##   Introduction to Embedded Systems
 
-An **embedded system** is a dedicated computing system designed to perform specific tasks it consists of both **hardware and software/firmware**. take an example of the washing machine it self controller is an embedded system that automates wash cycles based on sensor input and timing logic.
+An **embedded system** is a dedicated computing system designed to perform specific tasks. It consists of both **hardware and software/firmware**. Take an example of the washing machine it self controller is an embedded system that automates wash cycles based on sensor input and timing logic.
 
 ### 🧩 Why Use Embedded Systems?
 
@@ -240,7 +240,7 @@ Embedded systems are found everywhere—microwaves, washing machines, smart TVs,
 - Real-time and reliable
 - Built around microcontrollers (MCUs)
 
-here in this project washing machine firmware (C code) runs on a PIC16F877A MCU, executing instructions in Embedded C to interact with sensors, motors, and switches.
+Here in this project washing machine firmware (C code) runs on a PIC16F877A MCU, executing instructions in Embedded C to interact with sensors, motors, and switches.
 
 
 
@@ -549,54 +549,38 @@ uint16_t result = (ADRESH << 8) | ADRESL; // 10-bit ADC result
 ---
 
 
-## first project led blinking
-The "Hello World" of Embedded Systems
+## First project led blinking
+The "Hello World" of Embedded Systems.
 Every journey in programming often starts with a simple "Hello World!" program. In the world of embedded systems, the equivalent is usually "LED Blinking." This project might seem basic, but it's incredibly powerful as your first hands-on experience. It teaches you the fundamental concepts of:
 
-    **Output Control**: How to make the microcontroller turn something ON and OFF.
-
-    **Basic Timing**: How to introduce delays to control the speed of operations.
-
-    **Microcontroller Configuration**: Setting up the MCU to work as expected.
+* **Output Control**: How to make the microcontroller turn something ON and OFF.
+* **Basic Timing**: How to introduce delays to control the speed of operations.
+* **Microcontroller Configuration**: Setting up the MCU to work as expected.
 
 By making an LED blink, you're directly interacting with the microcontroller's hardware, which is the core of embedded programming!
 
 ### Components and Circuit Overview (all are pre connected in develpoment board)
 For this project, we'll simulate the following components:
-
-    **PIC16F877A Microcontroller**: Our "brain" for the project.
-
-    **LED (Light Emitting Diode)**: The light source we'll blink.
-
-    **Resistor (e.g., 220-330 Ohm)**: Essential to limit the current flowing through the LED and protect it from burning out.
-
-    **Crystal Oscillator (e.g., 20 MHz)**: Provides the precise clock signal for the PIC16F877A to operate.
-
-    **Capacitors (e.g., 22pF)**: Used with the crystal oscillator for stable clock generation.
+* **PIC16F877A Microcontroller**: Our "brain" for the project.
+* **LED (Light Emitting Diode)**: The light source we'll blink.
+* **Resistor (e.g., 220-330 Ohm)**: Essential to limit the current flowing through the LED and protect it from burning out.
+* **Crystal Oscillator (e.g., 20 MHz)**: Provides the precise clock signal for the PIC16F877A to operate.
+* **Capacitors (e.g., 22pF)**: Used with the crystal oscillator for stable clock generation.
 
 ### Simple Circuit Concept:
-We will connect an LED (with a current-limiting resistor in series) to one of the microcontroller's output pins. In our code, we'll specifically use PORTB, which means the LED will be connected to one of the pins on this port (e.g., RB0, RB1, etc.). When the pin is set to HIGH, the LED turns on; when set to LOW, it turns off. but here in this case in picsimLab we are assigning entire PORTB output R0-R7 are connected to LEDs. we are blinking it.
+We will connect an LED (with a current-limiting resistor in series) to one of the microcontroller's output pins. In our code, we'll specifically use PORTB, which means the LED will be connected to one of the pins on this port (e.g., RB0, RB1, etc.). When the pin is set to HIGH, the LED turns on; when set to LOW, it turns off. But here in this case in picsimLab we are assigning entire PORTB output R0-R7 are connected to LEDs. We are blinking it.
 
 ### Understanding the Code
 Before we look at the code, let's understand its logic:
-
-    **Include Header**: We'll include a special file (xc.h) that gives us all the definitions for our PIC microcontroller and useful functions.
-
-    **Configuration Bit**s: These are like initial settings for the microcontroller (e.g., how fast it runs, if it has a "watchdog" to prevent it from freezing).       We'll set these up once.
-
-    **Define Clock Frequency**: We tell the compiler the speed of our crystal so that any delay functions we use can calculate the time accurately.
-
-    **Initialize I/O**: We'll set up the specific pins we're using (in this case, PORTB) as outputs, so the microcontroller knows it's supposed to control them.
-
-    **Main Loop**: The heart of our program is an infinite loop. Inside this loop, we'll:
-
-Turn the LED(s) ON by setting the output pin(s) to a HIGH logic level.
-
-Wait for a short period.
-
-Turn the LED(s) OFF by setting the output pin(s) to a LOW logic level.
-
-Wait for another short period.
+- **Include Header**: We'll include a special file (xc.h) that gives us all the definitions for our PIC microcontroller and useful functions.
+- **Configuration Bit**s: These are like initial settings for the microcontroller (e.g., how fast it runs, if it has a "watchdog" to prevent it from freezing). We'll set these up once.
+- **Define Clock Frequency**: We tell the compiler the speed of our crystal so that any delay functions we use can calculate the time accurately.
+- **Initialize I/O**: We'll set up the specific pins we're using (in this case, PORTB) as outputs, so the microcontroller knows it's supposed to control them.
+- **Main Loop**: The heart of our program is an infinite loop. Inside this loop, we'll:
+    - Turn the LED(s) ON by setting the output pin(s) to a HIGH logic level.
+    - Wait for a short period.
+    - Turn the LED(s) OFF by setting the output pin(s) to a LOW logic level.
+    - Wait for another short period.
 
 This cycle repeats forever, creating the blinking effect.
 
@@ -668,8 +652,8 @@ void main(void) {
 ```
 
 ### Simulating Your Project with PICSimLab
-One of the best parts about learning embedded systems today is that you don't always need physical hardware right away!you can simulate it in software tools like PICSimLab that allows us to run our .hex file and see the LED blinking virtually.
-load your compiled .hex file (generated by MPLAB X IDE after building your C code) onto the simulated PIC16F877A, and then hit "Play" to see your LED blink in action!
+One of the best parts about learning embedded systems today is that you don't always need physical hardware right away! You can simulate it in software tools like PICSimLab that allows us to run our .hex file and see the LED blinking virtually.
+Load your compiled .hex file (generated by MPLAB X IDE after building your C code) onto the simulated PIC16F877A, and then hit "Play" to see your LED blink in action!
 ### Simulation Visuals
 
 Here's a GIF demonstrating the simulation:
